@@ -4,7 +4,7 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 use function Pest\Laravel\get;
-use function Pest\Faker\faker;
+use function Pest\Faker\fake;
 
 uses(RefreshDatabase::class);
 
@@ -30,7 +30,7 @@ it('shows dashboard for user', function () {
 //    $this->get('/')
 //        ->assertOk();
 //
-//    \Livewire\Livewire::test(\App\Http\Livewire\Dashboard::class)
+//    \Livewire\Livewire::test(\App\Livewire\Dashboard::class)
 //        ->assertViewHas('sum', [
 //            'native'        => 12.91,
 //            'currentNative' => 15.629025327163708,

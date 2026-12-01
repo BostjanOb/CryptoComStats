@@ -19,7 +19,7 @@ class NexoTransactionsImport implements ToCollection, WithHeadingRow
     {
     }
 
-    public function collection(Collection $collection)
+    public function collection(Collection $collection): void
     {
         Transaction::where('created_at', '>=', Carbon::parse($collection->min('date_time_utc')))
             ->where('created_at', '<=', Carbon::parse($collection->max('date_time_utc')))

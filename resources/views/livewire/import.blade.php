@@ -16,8 +16,8 @@
                 <div>
                     <label for="platform" class="block text-sm font-medium text-gray-700">Platform</label>
                     <select id="platform" name="platform"
-                            wire:model.defer="platform"
-                            class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
+                            wire:model="platform"
+                            class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-hidden focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
                         @foreach(\App\Platform::PLATFORMS as $key => $name)
                             <option value="{{ $key }}">{{ $name }}</option>
                         @endforeach
@@ -27,8 +27,8 @@
 
                 <div class="mt-4">
                     <label for="file" class="block text-sm font-medium text-gray-700">File</label>
-                    <div class="mt-1 relative rounded-md shadow-sm">
-                        <input id="fle" type="file" name="file" wire:model="file" class="block w-full">
+                    <div class="mt-1 relative rounded-md shadow-xs">
+                        <input id="fle" type="file" name="file" wire:model.live="file" class="block w-full">
                     </div>
                     @error('file')
                     <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
@@ -38,7 +38,7 @@
                 @if($readyToImport > 0)
                     <div class="rounded-md bg-blue-50 p-4 mt-4">
                         <div class="flex">
-                            <div class="flex-shrink-0">
+                            <div class="shrink-0">
                                 <svg class="h-5 w-5 text-blue-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                                     <path fill-rule="evenodd"
                                           d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
@@ -59,7 +59,7 @@
                             wire:click="import"
                             wire:loading.class="pointer-events-none animate-pulse"
                             {{ $readyToImport !== 0 ? '' : 'disabled' }}
-                            class="{{ $readyToImport !== 0 ? '': 'opacity-50 pointer-events-none' }} items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                            class="{{ $readyToImport !== 0 ? '': 'opacity-50 pointer-events-none' }} items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-xs text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
                         Import file
                     </button>
 

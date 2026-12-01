@@ -22,7 +22,7 @@ class BinanceEarnImport implements ToCollection, WithHeadingRow
         $this->user = $user;
     }
 
-    public function collection(Collection $collection)
+    public function collection(Collection $collection): void
     {
         Transaction::where('created_at', '>=', Carbon::parse($collection->min('timestamp_utc')))
             ->where('created_at', '<=', Carbon::parse($collection->max('timestamp_utc')))

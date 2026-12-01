@@ -5,7 +5,7 @@ use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
-use function Pest\Faker\faker;
+use function Pest\Faker\fake;
 
 uses(RefreshDatabase::class);
 
@@ -23,11 +23,12 @@ it('removes old data before insert', function () {
 
     Transaction::create([
         'user_id'         => $user->id,
+        'platform'        => \App\Platform::CDC,
         'description'     => 'Card Cashback',
         'currency'        => 'CRO',
-        'amount'          => faker()->randomFloat(2, -100, 100),
+        'amount'          => fake()->randomFloat(2, -100, 100),
         'native_currency' => 'EUR',
-        'native_amount'   => faker()->randomFloat(2, -100, 100),
+        'native_amount'   => fake()->randomFloat(2, -100, 100),
         'kind'            => 'referral_card_cashback',
         'created_at'      => Carbon::parse('2021-12-20 15:00:24'),
     ]);

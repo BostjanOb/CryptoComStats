@@ -7,9 +7,8 @@
 
         <title>{{ config('app.name', 'Crypto.com Stats') }}</title>
         <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
-        <link rel="stylesheet" href="{{ mix('css/app.css') }}">
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
         @livewireStyles
-        <script src="{{ mix('js/app.js') }}" defer></script>
     </head>
     <body class="font-sans antialiased">
         <x-banner />
@@ -19,7 +18,7 @@
 
             <!-- Page Heading -->
             @if (isset($header))
-                <header class="bg-white shadow">
+                <header class="bg-white shadow-sm">
                     <div class="container py-6">
                         {{ $header }}
                     </div>
