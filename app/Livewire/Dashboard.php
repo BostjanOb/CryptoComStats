@@ -50,6 +50,7 @@ class Dashboard extends Component
             'referral_card_cashback' => ['title' => 'Crypto.com Cashback', 'amount' => 0, 'currency' => 'CRO'],
             'mco_stake_reward' => ['title' => 'Crypto.com CRO Stake rewards', 'amount' => 0, 'currency' => 'CRO'],
             'finance.lockup.dpos_compound_interest.crypto_wallet' => ['title' => 'Cardholder CRO Stake Reward', 'amount' => 0, 'currency' => 'CRO'],
+            'finance.lockup.dpos_non_compound_interest.crypto_wallet' => ['title' => 'Cardholder CRO Stake Reward', 'amount' => 0, 'currency' => 'CRO'],
             'reimbursement' => ['title' => 'Crypto.com Reimbursement (Netflix / Spotify)', 'amount' => 0, 'currency' => 'CRO'],
         ])->map(function ($val, $key) use ($cdcTransactions) {
             $val['amount'] = $cdcTransactions->has($key) ? $cdcTransactions[$key]->sum('amount') : 0;
